@@ -6,8 +6,8 @@ val scala213 = "2.13.11"
 val scala3 = "3.2.2"
 
 ThisBuild / organization := "io.cequence"
-ThisBuild / scalaVersion := scala212
-ThisBuild / version := "1.2.0.RC.1"
+ThisBuild / scalaVersion := scala3
+ThisBuild / version := "1.2.0-conversations"
 ThisBuild / isSnapshot := false
 
 lazy val commonSettings = Seq(

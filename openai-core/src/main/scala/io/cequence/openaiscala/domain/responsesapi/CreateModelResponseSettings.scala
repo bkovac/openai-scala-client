@@ -22,6 +22,8 @@ import io.cequence.openaiscala.domain.responsesapi.tools.Tool
  *     reasoning item outputs. This enables reasoning items to be used in multi-turn
  *     conversations when using the Responses API statelessly (like when the store parameter is
  *     set to false, or when an organization is enrolled in the zero data retention program).
+ * @param conversation
+ *   The conversation that this response belongs to.
  * @param instructions
  *   Inserts a system (or developer) message as the first item in the model's context.
  * @param maxOutputTokens
@@ -94,6 +96,7 @@ import io.cequence.openaiscala.domain.responsesapi.tools.Tool
 final case class CreateModelResponseSettings(
   model: String,
   include: Seq[String] = Nil,
+  conversation: Option[String] = None,
   instructions: Option[String] = None,
   maxOutputTokens: Option[Int] = None,
   metadata: Option[Map[String, String]] = None,
@@ -125,6 +128,7 @@ object CreateModelResponseSettings {
     CreateModelResponseSettingsAuxPart1(
       model = x.model,
       include = x.include,
+      conversation = x.conversation,
       instructions = x.instructions,
       maxOutputTokens = x.maxOutputTokens,
       metadata = x.metadata,
@@ -161,6 +165,7 @@ object CreateModelResponseSettings {
     CreateModelResponseSettings(
       model = part1.model,
       include = part1.include,
+      conversation = part1.conversation,
       instructions = part1.instructions,
       maxOutputTokens = part1.maxOutputTokens,
       metadata = part1.metadata,
@@ -190,6 +195,7 @@ object CreateModelResponseSettings {
 final case class CreateModelResponseSettingsAuxPart1(
   model: String,
   include: Seq[String],
+  conversation: Option[String] = None,
   instructions: Option[String],
   maxOutputTokens: Option[Int],
   metadata: Option[Map[String, String]],

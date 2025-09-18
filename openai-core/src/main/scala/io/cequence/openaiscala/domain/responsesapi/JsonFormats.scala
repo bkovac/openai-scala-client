@@ -353,6 +353,7 @@ object JsonFormats {
     (
       (__ \ "model").read[String] and
         (__ \ "include").readWithDefault[Seq[String]](Nil) and
+        (__ \ "conversation").readNullable[String] and
         (__ \ "instructions").readNullable[String] and
         (__ \ "max_output_tokens").readNullable[Int] and
         (__ \ "metadata").readNullable[Map[String, String]] and
@@ -370,6 +371,7 @@ object JsonFormats {
     (
       (__ \ "model").write[String] and
         (__ \ "include").write[Seq[String]].transform(writesNonEmpty("include")) and
+        (__ \ "conversation").writeNullable[String] and
         (__ \ "instructions").writeNullable[String] and
         (__ \ "max_output_tokens").writeNullable[Int] and
         (__ \ "metadata").writeNullable[Map[String, String]] and
@@ -386,6 +388,7 @@ object JsonFormats {
         (
           x.model,
           x.include,
+          x.conversation,
           x.instructions,
           x.maxOutputTokens,
           x.metadata,
@@ -461,6 +464,7 @@ object JsonFormats {
     } yield CreateModelResponseSettings(
       model = part1.model,
       include = part1.include,
+      conversation = part1.conversation,
       instructions = part1.instructions,
       maxOutputTokens = part1.maxOutputTokens,
       metadata = part1.metadata,

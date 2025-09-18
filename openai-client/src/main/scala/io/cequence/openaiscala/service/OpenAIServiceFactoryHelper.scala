@@ -20,8 +20,8 @@ trait OpenAIServiceFactoryHelper[F] extends OpenAIServiceConsts {
   ): F = {
     val orgIdHeader = orgId.map(("OpenAI-Organization", _))
     val authHeaders = orgIdHeader ++: Seq(
-      ("Authorization", s"Bearer $apiKey"),
-      ("OpenAI-Beta", "assistants=v2")
+      ("Authorization", s"Bearer $apiKey")
+      //("OpenAI-Beta", "assistants=v2")
     )
 
     customInstance(defaultCoreUrl, WsRequestContext(timeouts, authHeaders, Nil))

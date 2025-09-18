@@ -13,6 +13,7 @@ import io.cequence.openaiscala.domain.responsesapi.JsonFormats.{
 import io.cequence.openaiscala.OpenAIScalaClientException
 import io.cequence.openaiscala.domain.Batch.BatchRow.buildBatchRows
 import io.cequence.openaiscala.domain.Batch._
+import io.cequence.openaiscala.domain.Conversations._
 import io.cequence.openaiscala.domain._
 import io.cequence.openaiscala.domain.response._
 import io.cequence.openaiscala.domain.settings._
@@ -1219,4 +1220,28 @@ private[service] trait OpenAIServiceImpl
     response.map { response =>
       handleNotFoundAndError(response).map(_.asSafeJson[T])
     }
+
+  override def createConversation(
+  ): Future[Conversation] = {
+    execPOST(
+      EndPoint.conversations,
+      endPointParam = None,
+    ).map(_.asSafeJson[Conversation])
+  }
+
+  override def listConversationItems(
+    conversationId: String
+  ): Future[Seq[ConversationItem]] = {
+    println("listConversationItems before execGet")
+    println(s"conversationId: ${conversationId}, endpoint: ${EndPoint.conversations}")
+    val resp = execGET(
+      EndPoint.conversations,
+      endPointParam = Some(s"$conversationId/items"),
+    )
+    println(resp)
+    resp.map { response =>
+      println(response.json)
+      readAttribute(response.json, "data").asSafeArray[ConversationItem]
+    }
+  }
 }

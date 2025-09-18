@@ -3,6 +3,7 @@ package io.cequence.openaiscala.service.adapter
 import akka.stream.scaladsl.Source
 import akka.util.ByteString
 import io.cequence.openaiscala.domain.Batch._
+import io.cequence.openaiscala.domain.Conversations._
 import io.cequence.openaiscala.domain._
 import io.cequence.openaiscala.domain.response._
 import io.cequence.openaiscala.domain.settings._
@@ -624,6 +625,13 @@ trait OpenAIServiceWrapper
   ): Future[InputItemsResponse] = wrap(
     _.listModelResponseInputItems(responseId, after, before, include, limit, order)
   )
+
+  def createConversation(): Future[Conversation] = wrap(_.createConversation())
+
+  def listConversationItems(
+    conversationId: String
+  ): Future[Seq[ConversationItem]] = wrap(_.listConversationItems(conversationId))
+
 }
 
 private class OpenAICoreServiceWrapperImpl(

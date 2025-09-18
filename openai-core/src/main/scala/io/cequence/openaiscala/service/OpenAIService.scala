@@ -3,6 +3,7 @@ package io.cequence.openaiscala.service
 import akka.stream.scaladsl.Source
 import akka.util.ByteString
 import io.cequence.openaiscala.domain.Batch._
+import io.cequence.openaiscala.domain.Conversations._
 import io.cequence.openaiscala.domain.response._
 import io.cequence.openaiscala.domain.settings._
 import io.cequence.openaiscala.domain._
@@ -52,6 +53,7 @@ import io.cequence.openaiscala.domain.responsesapi.InputItemsResponse
  *     and deleteAssistantFile
  *   - ''''Responses''' - createModelResponse, getModelResponse, deleteModelResponse, and
  *     listModelResponseInputItems
+ *   - ''''Conversations''' - createConversation and listConversationItems, TODO: the rest
  * @since Sep
  *   2024
  */
@@ -1647,4 +1649,11 @@ trait OpenAIService extends OpenAICoreService {
     limit: Option[Int] = None,
     order: Option[SortOrder] = None
   ): Future[InputItemsResponse]
+
+
+  def createConversation(): Future[Conversation]
+
+  def listConversationItems(
+    conversationId: String
+  ): Future[Seq[ConversationItem]]
 }
